@@ -1,0 +1,884 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Crecimiento Demográfico: Argentina y Latinoamérica</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --color-primary: #1e3a5f;
+      --color-accent: #4a7fb5;
+      --color-accent-light: #6b9fd4;
+      --color-text: #2d3748;
+      --color-text-secondary: #718096;
+      --color-text-light: #a0aec0;
+      --color-border: #e2e8f0;
+      --color-bg-subtle: #f7f9fc;
+      --color-bg-card: #f0f4f8;
+      --color-badge-bg: #4a6d8c;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    @page {
+      size: A4;
+      margin: 2.2cm 2.5cm;
+    }
+
+    @page :first {
+      margin: 0;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--color-text);
+      background: #fff;
+      font-size: 10pt;
+      line-height: 1.75;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    /* ===== COVER PAGE ===== */
+    .cover-page {
+      width: 100%;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      align-items: center;
+      padding: 0 3.5rem;
+      page-break-after: always;
+      break-after: page;
+      background: #fff;
+      position: relative;
+    }
+
+    .cover-top-space {
+      height: 18vh;
+    }
+
+    .cover-badge {
+      display: inline-block;
+      background: var(--color-badge-bg);
+      color: #fff;
+      border-radius: 6px;
+      padding: 0.45rem 1.4rem;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      margin-bottom: 2rem;
+    }
+
+    .cover-title {
+      font-size: 2.8rem;
+      font-weight: 900;
+      line-height: 1.15;
+      text-align: center;
+      color: var(--color-primary);
+      max-width: 580px;
+      margin-bottom: 0.2rem;
+    }
+
+    .cover-title-accent {
+      color: var(--color-accent);
+    }
+
+    .cover-subtitle {
+      font-size: 0.92rem;
+      font-weight: 400;
+      text-align: center;
+      max-width: 480px;
+      line-height: 1.65;
+      color: var(--color-text-secondary);
+      margin-top: 1.2rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .cover-divider {
+      width: 50px;
+      height: 3px;
+      background: linear-gradient(90deg, var(--color-accent), #d4a843);
+      border-radius: 2px;
+      margin-bottom: 2.5rem;
+    }
+
+    .cover-platform {
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--color-text-secondary);
+      margin-bottom: 0.4rem;
+    }
+
+    .cover-platform strong {
+      color: var(--color-primary);
+      font-weight: 700;
+    }
+
+    .cover-date {
+      text-align: center;
+      font-size: 0.82rem;
+      color: var(--color-text-light);
+      margin-bottom: 2rem;
+    }
+
+    .cover-sources {
+      text-align: center;
+      font-size: 0.72rem;
+      color: var(--color-text-light);
+      letter-spacing: 0.3px;
+    }
+
+    .cover-footer {
+      position: absolute;
+      bottom: 3rem;
+      left: 0;
+      right: 0;
+      text-align: center;
+      padding-top: 1rem;
+      border-top: 1px solid var(--color-border);
+      margin: 0 3.5rem;
+    }
+
+    .cover-footer-text {
+      font-size: 0.7rem;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--color-text-light);
+    }
+
+    .cover-footer-text strong {
+      color: var(--color-accent);
+      font-weight: 700;
+    }
+
+    /* ===== CONTENT ===== */
+    .content {
+      max-width: 100%;
+      padding: 0;
+    }
+
+    /* ===== SECTION HEADERS (numbered, left-border) ===== */
+    .section-header {
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--color-primary);
+      margin-top: 2.2rem;
+      margin-bottom: 0.8rem;
+      padding-bottom: 0.4rem;
+      border-left: 4px solid var(--color-accent);
+      padding-left: 0.8rem;
+      page-break-after: avoid;
+      break-after: avoid;
+    }
+
+    h3 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--color-primary);
+      margin-top: 1.6rem;
+      margin-bottom: 0.6rem;
+      page-break-after: avoid;
+      break-after: avoid;
+    }
+
+    h4 {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--color-accent);
+      margin-top: 1.3rem;
+      margin-bottom: 0.5rem;
+      page-break-after: avoid;
+      break-after: avoid;
+    }
+
+    p {
+      margin-bottom: 0.85rem;
+      text-align: left;
+      orphans: 3;
+      widows: 3;
+    }
+
+    .intro-block {
+      border-left: 3px solid var(--color-border);
+      padding-left: 1rem;
+      margin-bottom: 1rem;
+      color: var(--color-text);
+    }
+
+    /* ===== TABLES ===== */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1rem 0 1.2rem;
+      font-size: 0.85rem;
+      page-break-inside: auto;
+    }
+
+    thead { display: table-header-group; }
+    tr { page-break-inside: avoid; }
+
+    table thead {
+      background: var(--color-primary);
+      color: white;
+    }
+
+    thead th {
+      padding: 0.6rem 0.7rem;
+      text-align: left;
+      font-weight: 600;
+      font-size: 0.78rem;
+      letter-spacing: 0.3px;
+      text-transform: uppercase;
+    }
+
+    tbody tr {
+      border-bottom: 1px solid var(--color-border);
+    }
+
+    tbody tr:nth-child(even) {
+      background: var(--color-bg-subtle);
+    }
+
+    tbody tr.highlight-row {
+      background: #edf2f7;
+      font-weight: 600;
+    }
+
+    td {
+      padding: 0.5rem 0.7rem;
+    }
+
+    td:first-child {
+      font-weight: 500;
+    }
+
+    .table-source {
+      font-size: 0.75rem;
+      color: var(--color-text-light);
+      font-style: italic;
+      margin-top: -0.6rem;
+      margin-bottom: 1rem;
+    }
+
+    /* ===== STATUS BADGES ===== */
+    .badge {
+      display: inline-block;
+      padding: 0.12rem 0.5rem;
+      border-radius: 10px;
+      font-size: 0.72rem;
+      font-weight: 600;
+    }
+    .badge-crecimiento { background: #c6f6d5; color: #22543d; }
+    .badge-estable { background: #fefcbf; color: #744210; }
+    .badge-descenso { background: #fed7aa; color: #7b341e; }
+    .badge-contraccion { background: #fed7d7; color: #742a2a; }
+    .badge-critico { background: #742a2a; color: #fff; }
+
+    /* ===== LISTS ===== */
+    ul {
+      margin: 0.6rem 0 0.8rem 0;
+      list-style: none;
+      padding-left: 0;
+    }
+
+    ul li {
+      position: relative;
+      padding-left: 1rem;
+      margin-bottom: 0.4rem;
+    }
+
+    ul li::before {
+      content: '▸';
+      position: absolute;
+      left: 0;
+      color: var(--color-accent);
+      font-weight: 700;
+    }
+
+    ol {
+      margin: 0.6rem 0 0.8rem 1.3rem;
+    }
+
+    ol li {
+      margin-bottom: 0.4rem;
+      padding-left: 0.2rem;
+    }
+
+    /* ===== CALLOUT BOXES ===== */
+    .callout {
+      background: var(--color-bg-subtle);
+      border-left: 4px solid var(--color-accent);
+      border-radius: 0 8px 8px 0;
+      padding: 0.9rem 1.1rem;
+      margin: 1rem 0;
+      page-break-inside: avoid;
+      break-inside: avoid;
+    }
+
+    .callout-title {
+      font-weight: 700;
+      color: var(--color-primary);
+      margin-bottom: 0.25rem;
+      font-size: 0.88rem;
+    }
+
+    .callout p {
+      margin: 0;
+      font-size: 0.88rem;
+    }
+
+    /* ===== KEY STAT CARDS (4 columns) ===== */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.8rem;
+      margin: 1.2rem 0 1.5rem;
+      page-break-inside: avoid;
+      break-inside: avoid;
+    }
+
+    .stat-card {
+      background: var(--color-bg-card);
+      border-radius: 10px;
+      padding: 1rem 0.6rem;
+      text-align: center;
+      page-break-inside: avoid;
+      break-inside: avoid;
+    }
+
+    .stat-number {
+      font-size: 1.7rem;
+      font-weight: 800;
+      color: var(--color-accent);
+      line-height: 1.1;
+    }
+
+    .stat-label {
+      font-size: 0.72rem;
+      color: var(--color-text-secondary);
+      margin-top: 0.35rem;
+      line-height: 1.35;
+    }
+
+    /* ===== REFERENCES ===== */
+    .references {
+      margin-top: 1.5rem;
+      padding-top: 0.8rem;
+      border-top: 2px solid var(--color-border);
+    }
+
+    .references h4 {
+      color: var(--color-primary);
+      margin-bottom: 0.6rem;
+    }
+
+    .ref-list {
+      font-size: 0.72rem;
+      line-height: 1.55;
+      color: var(--color-text-secondary);
+    }
+
+    .ref-list li {
+      margin-bottom: 0.25rem;
+      padding-left: 0.4rem;
+    }
+
+    .ref-list a {
+      color: var(--color-accent);
+      text-decoration: none;
+      word-break: break-all;
+    }
+
+    /* ===== FOOTER ===== */
+    .page-footer {
+      margin-top: 2rem;
+      padding-top: 0.8rem;
+      border-top: 1px solid var(--color-border);
+      text-align: center;
+      font-size: 0.72rem;
+      color: var(--color-text-light);
+      letter-spacing: 0.5px;
+    }
+
+    /* ===== PRINT ===== */
+    @media print {
+      body { font-size: 9pt; }
+      .cover-page { min-height: 100vh; }
+      .content { padding: 0; }
+      .section-header { margin-top: 1.5rem; }
+      h3 { page-break-after: avoid; break-after: avoid; }
+      h4 { page-break-after: avoid; break-after: avoid; }
+      ul, ol { page-break-inside: avoid; break-inside: avoid; }
+      .no-print { display: none !important; }
+    }
+
+    /* ===== PRINT BUTTON ===== */
+    .print-btn {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      background: var(--color-primary);
+      color: white;
+      border: none;
+      padding: 0.8rem 1.6rem;
+      border-radius: 8px;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 4px 15px rgba(30, 58, 95, 0.3);
+      z-index: 1000;
+    }
+  </style>
+</head>
+<body>
+
+  <button class="print-btn no-print" onclick="window.print()">📄 Exportar a PDF</button>
+
+  <!-- ============== COVER PAGE ============== -->
+  <div class="cover-page">
+    <div class="cover-top-space"></div>
+
+    <div class="cover-badge">Informe de Investigación</div>
+
+    <h1 class="cover-title">
+      Dinámica Poblacional de <span class="cover-title-accent">Argentina en el Siglo XXI</span>
+    </h1>
+
+    <p class="cover-subtitle">
+      Análisis Comparativo y Prospectivo basado en las Perspectivas de la Población Mundial 2024 de las Naciones Unidas: Fecundidad, Envejecimiento, Migración y Proyecciones al 2100
+    </p>
+
+    <div class="cover-divider"></div>
+
+    <p class="cover-platform"><strong>Colossus Lab</strong> — Inteligencia Demográfica</p>
+    <p class="cover-date">Marzo 2026</p>
+
+    <p class="cover-sources">Elaborado con datos de: UN DESA · WPP 2024 · UNFPA · INDEC · OIM · OMS · CEPAL</p>
+
+    <div class="cover-footer">
+      <p class="cover-footer-text">Powered by <strong>Colossus Lab</strong> · colossuslab.tech</p>
+    </div>
+  </div>
+
+  <!-- ============== CONTENT ============== -->
+  <div class="content">
+
+    <!-- ===== 1. INTRODUCCIÓN ===== -->
+    <h2 class="section-header">1. Introducción</h2>
+
+    <div class="intro-block">
+      <p>
+        El estudio de la demografía contemporánea ha dejado de ser una mera observación de recuentos censales para transformarse en una herramienta crítica de prospectiva geopolítica y socioeconómica. La publicación de la vigésimo octava edición de las Perspectivas de la Población Mundial (WPP 2024) por parte de la División de Población de las Naciones Unidas marca un hito en la comprensión de los ritmos vitales de la humanidad.<sup>1</sup>
+      </p>
+    </div>
+    <p>
+      Argentina se sitúa en este mapa global como un caso de estudio singular. A diferencia de gran parte de sus pares latinoamericanos, el país experimentó una transición demográfica temprana, con una caída de la mortalidad y la natalidad que comenzó a finales del siglo XIX, mimetizando patrones europeos más que regionales.<sup>5</sup> El presente reporte analiza exhaustivamente los datos de la ONU para situar a Argentina en un marco comparativo con las potencias regionales y la tendencia global hacia un pico poblacional inminente.
+    </p>
+
+    <!-- KEY STATS -->
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-number">80%</div>
+        <div class="stat-label">Probabilidad de pico<br>poblacional este siglo</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">1,50</div>
+        <div class="stat-label">TFR Argentina<br>(hijos por mujer)</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">45,7M</div>
+        <div class="stat-label">Población Argentina<br>estimada 2024</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">38,2M</div>
+        <div class="stat-label">Proyección 2100<br>(variante media)</div>
+      </div>
+    </div>
+
+
+    <!-- ===== 2. PARADIGMA GLOBAL ===== -->
+    <h2 class="section-header">2. El Nuevo Paradigma Global: La Proximidad del Pico Poblacional</h2>
+
+    <p>
+      La revisión de 2024 introduce una corrección significativa en la trayectoria esperada de la población mundial. La probabilidad de que la población global alcance su máximo dentro del siglo XXI ha ascendido al 80%, un cambio drástico respecto a las proyecciones de hace una década que situaban esta probabilidad en apenas un 30%.<sup>1</sup> Este ajuste responde a descensos de fecundidad más rápidos de lo previsto en países con grandes volúmenes poblacionales, como China, donde la población ya ha comenzado a contraerse.<sup>1</sup>
+    </p>
+
+    <h3>Estimaciones de Crecimiento y Picos Regionales</h3>
+
+    <p>Según el escenario de variante media de la ONU, se proyecta que la población mundial alcanzará un pico de aproximadamente 10.300 millones de personas a mediados de la década de 2080, para luego iniciar un descenso gradual hasta los 10.200 millones en 2100.<sup>1</sup></p>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Región</th>
+          <th>Población 2024 (M)</th>
+          <th>Proyección 2050 (M)</th>
+          <th>Proyección 2100 (M)</th>
+          <th>Cambio 2024-2100</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="highlight-row"><td><strong>Mundo</strong></td><td><strong>8.118,8</strong></td><td><strong>9.709,5</strong></td><td><strong>10.349,3</strong></td><td><strong>+27,5%</strong></td></tr>
+        <tr><td>África</td><td>1.495,0</td><td>2.485,1</td><td>3.924,4</td><td><span class="badge badge-crecimiento">+162,5%</span></td></tr>
+        <tr><td>Asia</td><td>4.785,1</td><td>5.292,9</td><td>4.674,2</td><td><span class="badge badge-contraccion">-2,3%</span></td></tr>
+        <tr><td>Europa</td><td>741,7</td><td>703,0</td><td>586,5</td><td><span class="badge badge-critico">-20,9%</span></td></tr>
+        <tr><td>Latinoamérica y el Caribe</td><td>670,0</td><td>749,2</td><td>647,4</td><td><span class="badge badge-contraccion">-3,4%</span></td></tr>
+        <tr><td>Norteamérica</td><td>382,9</td><td>430,0</td><td>-</td><td>-</td></tr>
+        <tr><td>Oceanía</td><td>46,1</td><td>57,8</td><td>68,7</td><td><span class="badge badge-crecimiento">+49,0%</span></td></tr>
+      </tbody>
+    </table>
+    <p class="table-source">Fuente: Basado en datos agregados de WPP 2024.<sup>10</sup></p>
+
+    <div class="callout">
+      <div class="callout-title">📉 El pico de América Latina</div>
+      <p>Para América Latina y el Caribe, el pico poblacional se estima antes de 2060, seguido de un declive que dejará a la región con menos habitantes en 2100 de los que tiene hoy. África subsahariana se perfila como el motor del crecimiento poblacional para la segunda mitad del siglo.<sup>8</sup></p>
+    </div>
+
+
+    <!-- ===== 3. ARGENTINA: EVOLUCIÓN ===== -->
+    <h2 class="section-header">3. Argentina: Evolución y Estado Actual de la Población</h2>
+
+    <p>
+      Argentina ha mantenido una trayectoria demográfica de crecimiento sostenido pero desacelerado. Entre 1950 y 2025, la población del país aumentó un 169,4%, reflejando una transformación social y económica profunda.<sup>7</sup> En 2023, la población se estimó en 45.538.401 habitantes, y las proyecciones para 2024 la sitúan cerca de los 45,7 millones.<sup>14</sup>
+    </p>
+
+    <h3>El Ritmo del Crecimiento Vegetativo</h3>
+
+    <p>El crecimiento anual de la población argentina ha mostrado una tendencia descendente sistemática. A principios de siglo, la tasa de cambio anual era del 1,19%, cayendo al 1,03% en 2010 y situándose en un estimado de 0,35% para 2024.<sup>5</sup></p>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Período / Año</th>
+          <th>Población Total</th>
+          <th>Cambio % Anual</th>
+          <th>Natalidad (x1000)</th>
+          <th>Mortalidad (x1000)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>1950</td><td>17.018.036</td><td>-</td><td>25,2</td><td>11,0</td></tr>
+        <tr><td>1970</td><td>23.878.327</td><td>1,55</td><td>22,1</td><td>9,1</td></tr>
+        <tr><td>1990</td><td>32.755.901</td><td>1,46</td><td>21,4</td><td>8,2</td></tr>
+        <tr><td>2010</td><td>41.288.694</td><td>1,03</td><td>17,5</td><td>7,7</td></tr>
+        <tr><td>2020</td><td>45.191.965</td><td>0,78</td><td>12,0</td><td>8,5</td></tr>
+        <tr><td>2024 (Est.)</td><td>45.696.159</td><td>0,35</td><td>9,9</td><td>7,6</td></tr>
+      </tbody>
+    </table>
+    <p class="table-source">Fuente: UN WPP 2024 e informes de INDEC.<sup>5</sup></p>
+
+    <div class="callout">
+      <div class="callout-title">⚠️ Déficit de nacimientos</div>
+      <p>El «déficit anual de nacimientos» —la diferencia entre el pico histórico de nacimientos y el nivel actual— supera ya los 320.000 nacimientos anuales. Esta contracción en la base de la pirámide poblacional define el paso de una estructura expansiva a una estacionaria o columnar.<sup>7</sup></p>
+    </div>
+
+
+    <!-- ===== 4. FECUNDIDAD ===== -->
+    <h2 class="section-header">4. Análisis Comparativo: Fecundidad y Baja Natalidad</h2>
+
+    <p>
+      La tasa total de fecundidad (TFR) es quizás el indicador más sensible del cambio social. A nivel global, la TFR ha caído de 3,3 hijos por mujer en 1990 a 2,3 en 2024.<sup>1</sup> Argentina ha seguido esta tendencia, pero con una aceleración notable: en 2015, la TFR era de 2,35 (por encima del reemplazo de 2,1); para 2020 se desplomó a 1,60 y las estimaciones para 2025 la sitúan en 1,50.<sup>7</sup>
+    </p>
+
+    <h3>Argentina frente al Cono Sur y México</h3>
+
+    <table>
+      <thead>
+        <tr>
+          <th>País</th>
+          <th>TFR 2024 (Est.)</th>
+          <th>Población 2024 (M)</th>
+          <th>Edad Mediana</th>
+          <th>% Pob. 65+</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="highlight-row"><td><strong>Argentina</strong></td><td><strong>1,50</strong></td><td><strong>45,7</strong></td><td><strong>32,5</strong></td><td><strong>13%</strong></td></tr>
+        <tr><td>Brasil</td><td>1,65</td><td>215,3</td><td>33,5</td><td>11%</td></tr>
+        <tr><td>Chile</td><td>1,16</td><td>19,6</td><td>36,4</td><td>14%</td></tr>
+        <tr><td>Uruguay</td><td>1,19</td><td>3,4</td><td>36,2</td><td>16%</td></tr>
+        <tr><td>México</td><td>1,82</td><td>129,4</td><td>30,2</td><td>9%</td></tr>
+        <tr><td>Colombia</td><td>1,55</td><td>52,4</td><td>31,8</td><td>10%</td></tr>
+      </tbody>
+    </table>
+    <p class="table-source">Fuente: Compilación de datos de UNFPA, UN DESA y WPP 2024.<sup>5</sup></p>
+
+    <div class="callout">
+      <div class="callout-title">🇨🇱 Caso Chile</div>
+      <p>Chile se destaca como un caso extremo en la región, con una TFR proyectada de 1,16 — una de las más bajas del mundo fuera del Este de Asia. Argentina, con 1,50, se ubica en posición intermedia, aunque la trayectoria indica una convergencia hacia esos valores en la próxima década.<sup>6</sup></p>
+    </div>
+
+    <h3>Causas de la Caída de la Fecundidad</h3>
+    <ul>
+      <li><strong>Educación femenina:</strong> Mayor acceso a la educación superior por parte de las mujeres.</li>
+      <li><strong>Anticoncepción moderna:</strong> En Argentina alcanza el 95% de la demanda satisfecha.<sup>16</sup></li>
+      <li><strong>Retraso nupcial:</strong> Aumento en la edad del matrimonio y del primer hijo.</li>
+      <li><strong>Embarazo adolescente en baja:</strong> La tasa de nacimientos en adolescentes (15-19) se ha reducido a 26 por cada 1.000 niñas.<sup>16</sup></li>
+    </ul>
+
+
+    <!-- ===== 5. LONGEVIDAD ===== -->
+    <h2 class="section-header">5. Longevidad y Salud: La Evolución de la Mortalidad</h2>
+
+    <p>
+      Globalmente, la esperanza de vida al nacer alcanzó los 73,3 años en 2024, un aumento de 8,4 años desde 1995.<sup>1</sup> En Argentina se sitúa en 74,6 años según datos de la OMS para 2021, aunque proyecciones más recientes de la ONU sugieren que para 2024 la cifra se aproxima a los 78-79 años.<sup>5</sup>
+    </p>
+
+    <h3>Brecha de Género y Esperanza de Vida Saludable</h3>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Indicador (2025 Est.)</th>
+          <th>Argentina</th>
+          <th>Latinoamérica</th>
+          <th>Mundo</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Esperanza de vida (Total)</td><td><strong>78,8</strong></td><td>74,1</td><td>73,3</td></tr>
+        <tr><td>Esperanza de vida (Hombre)</td><td>75,8</td><td>71,0</td><td>71,0</td></tr>
+        <tr><td>Esperanza de vida (Mujer)</td><td>82,0</td><td>77,0</td><td>76,0</td></tr>
+        <tr><td>Gasto Salud (% PIB)</td><td><strong>9,71%</strong></td><td>~7,5%</td><td>-</td></tr>
+      </tbody>
+    </table>
+    <p class="table-source">Fuente: WHO Country Profile y UN WPP 2024.<sup>5</sup></p>
+
+    <div class="callout">
+      <div class="callout-title">🏥 Brecha de supervivencia</div>
+      <p>Las mujeres argentinas viven entre 80 y 82 años, frente a 75-76 años los hombres — una diferencia de más de 5 años con implicaciones profundas para el sistema de pensiones, derivando en una feminización de la vejez. La esperanza de vida saludable (HALE) es de solo 63,2 años, lo que implica que los últimos 15-17 años de vida suelen transcurrir con algún grado de discapacidad.<sup>14</sup></p>
+    </div>
+
+
+    <!-- ===== 6. ESTRUCTURA POR EDAD ===== -->
+    <h2 class="section-header">6. Estructura por Edad: El Fin del Bono Demográfico</h2>
+
+    <p>
+      Argentina se encuentra en una fase avanzada de transición, donde su pirámide poblacional ha dejado de tener forma de triángulo para asemejarse a una columna.<sup>7</sup> El concepto de «bono demográfico» se refiere al período en que la población en edad de trabajar (15-64 años) es máxima en relación con la población dependiente. Para Argentina, la ONU estima que restan entre 10 y 20 años para aprovechar esta ventana de oportunidad.<sup>23</sup>
+    </p>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Segmento de Edad</th>
+          <th>Argentina % (2025)</th>
+          <th>Brasil % (2025)</th>
+          <th>Mundo % (2025)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Jóvenes (0-14 años)</td><td>21,0%</td><td>20,0%</td><td>24,0%</td></tr>
+        <tr><td>Edad Laboral (15-64)</td><td>66,0%</td><td>69,0%</td><td>65,0%</td></tr>
+        <tr><td>Adultos Mayores (65+)</td><td><strong>13,0%</strong></td><td>11,0%</td><td>11,0%</td></tr>
+        <tr><td>Edad Mediana</td><td>33,9 años</td><td>33,5 años</td><td>31,0 años</td></tr>
+      </tbody>
+    </table>
+    <p class="table-source">Fuente: Análisis de perfiles demográficos de UNFPA y UN DESA.<sup>7</sup></p>
+
+    <div class="callout">
+      <div class="callout-title">⚡ Riesgo: «Envejecer antes de enriquecerse»</div>
+      <p>El estancamiento de la productividad en Argentina, combinado con el fin inminente del bono demográfico, podría llevar al país a una situación similar a la de Rusia o China. Para 2040, se proyecta que en América Latina la población mayor de 60 años superará a la de menores de 15 años.<sup>6</sup></p>
+    </div>
+
+
+    <!-- ===== 7. MIGRACIÓN ===== -->
+    <h2 class="section-header">7. Migración Internacional: Argentina como Imán y Espejo</h2>
+
+    <p>
+      Argentina ha sido históricamente el mayor receptor de migrantes en América del Sur. Para 2020, el país albergaba a más de 2,2 millones de inmigrantes, representando el 19% del total de inmigrantes en América Latina.<sup>24</sup> Actualmente, el 70% de los inmigrantes en la región son intraregionales.<sup>25</sup>
+    </p>
+
+    <h3>Patrones de Movilidad Intraregional</h3>
+
+    <table>
+      <thead>
+        <tr>
+          <th>País de Origen / Corredor</th>
+          <th>Stock Migratorio en Argentina (2020)</th>
+          <th>Tendencia Reciente</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Paraguay</td><td>~650.000</td><td><span class="badge badge-estable">Estable / Histórica</span></td></tr>
+        <tr><td>Bolivia</td><td>~450.000</td><td><span class="badge badge-estable">Estable / Laboral</span></td></tr>
+        <tr><td>Venezuela</td><td>~200.000+</td><td><span class="badge badge-crecimiento">Crecimiento Acelerado</span></td></tr>
+        <tr><td>Europa (Varios)</td><td>~300.000</td><td><span class="badge badge-descenso">En descenso</span></td></tr>
+      </tbody>
+    </table>
+    <p class="table-source">Fuente: OIM World Migration Report 2024 y CEPAL.<sup>24</sup></p>
+
+    <div class="callout">
+      <div class="callout-title">🔄 Reversión migratoria</div>
+      <p>Argentina también ha comenzado a mostrar signos de emigración. La inestabilidad económica ha empujado a cohortes jóvenes y calificadas hacia Europa y Norteamérica, acelerando el proceso de envejecimiento. La tasa neta de migración proyectada para el periodo 2024-2100 es casi neutra (0,01).<sup>4</sup></p>
+    </div>
+
+
+    <!-- ===== 8. URBANIZACIÓN ===== -->
+    <h2 class="section-header">8. Urbanización y Distribución Territorial</h2>
+
+    <p>
+      Argentina presenta uno de los niveles de urbanización más altos del planeta, con un 96,5% de su población residiendo en localidades urbanas hacia 2026.<sup>15</sup> Esta cifra contrasta con el promedio mundial del 56% y es superior a la de Brasil (87%) o México (81%).<sup>19</sup>
+    </p>
+
+    <h3>El Peso del Área Metropolitana de Buenos Aires (AMBA)</h3>
+
+    <p>La concentración poblacional en Argentina es extremadamente asimétrica. El AMBA concentra a más de 16 millones de personas, lo que representa el 35,8% de la población nacional.<sup>5</sup></p>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Ciudad / Aglomerado</th>
+          <th>Población (Millones)</th>
+          <th>Densidad (Hab/km²)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="highlight-row"><td><strong>Gran Buenos Aires</strong></td><td><strong>16,50</strong></td><td><strong>~2.500</strong></td></tr>
+        <tr><td>Gran Córdoba</td><td>1,58</td><td>~450</td></tr>
+        <tr><td>Gran Rosario</td><td>1,34</td><td>~420</td></tr>
+        <tr><td>Gran Mendoza</td><td>1,05</td><td>~380</td></tr>
+        <tr><td>Resto del País</td><td>24,00</td><td>&lt;10</td></tr>
+      </tbody>
+    </table>
+    <p class="table-source">Fuente: Basado en Censo 2022 y World Urbanization Prospects.<sup>5</sup></p>
+
+    <div class="callout">
+      <div class="callout-title">🏙️ Macrocefalia urbana</div>
+      <p>La densidad promedio de Argentina es de apenas 17 hab/km², una de las más bajas del mundo. Sin embargo, la altísima concentración en nodos urbanos del centro genera desafíos únicos en infraestructura y vivienda, factores que retroalimentan la baja fecundidad al aumentar los costos de crianza.<sup>23</sup></p>
+    </div>
+
+
+    <!-- ===== 9. PROYECCIONES ===== -->
+    <h2 class="section-header">9. Proyecciones a Futuro: Argentina hacia el 2100</h2>
+
+    <p>
+      El informe WPP 2024 ofrece una visión de largo plazo para Argentina a través de diversas variantes de proyección. El futuro demográfico del país depende críticamente de la evolución de la fecundidad en los próximos 20 años.<sup>30</sup>
+    </p>
+
+    <h3>Escenarios de Población para Finales de Siglo</h3>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Variante / Escenario (WPP 2024)</th>
+          <th>Población 2050 (M)</th>
+          <th>Población 2100 (M)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="highlight-row"><td><strong>Variante Media (Medium)</strong></td><td><strong>48,2</strong></td><td><strong>38,2</strong></td></tr>
+        <tr><td>Variante Alta (High)</td><td>52,5</td><td>55,8</td></tr>
+        <tr><td>Variante Baja (Low)</td><td>44,1</td><td>25,1</td></tr>
+        <tr><td>Reemplazo Instantáneo</td><td>49,8</td><td>59,1</td></tr>
+        <tr><td>Migración Cero</td><td>48,1</td><td>38,1</td></tr>
+        <tr><td>Fecundidad Constante</td><td>47,2</td><td>36,4</td></tr>
+      </tbody>
+    </table>
+    <p class="table-source">Fuente: United Nations Data Portal — Query Argentina 2024.<sup>30</sup></p>
+
+    <div class="callout">
+      <div class="callout-title">📊 El factor determinante: la fecundidad</div>
+      <p>La migración tiene un impacto marginal en el tamaño total de la población a largo plazo (apenas 100.000 personas de diferencia en 2100 entre «Medio» y «Migración Cero»). Si Argentina estabilizara su TFR en 2,1, alcanzaría 59 millones para fin de siglo. Si la TFR cae a niveles chilenos (Variante Baja), el país podría encogerse hasta 25 millones con una estructura de edad extremadamente envejecida.<sup>30</sup></p>
+    </div>
+
+    <h3>El Envejecimiento Extremo en el Siglo XXII</h3>
+    <p>
+      Para el año 2100, se proyecta que el 33% de la población de América Latina tendrá 65 años o más, una proporción similar a la que hoy tiene Japón.<sup>13</sup> China, Chile y Turquía enfrentarán los mayores desafíos, con más del 38% de sus poblaciones en el grupo de edad avanzada.<sup>13</sup> Argentina se situará ligeramente por debajo de ese umbral, pero dentro de la misma tendencia de «invierno demográfico».
+    </p>
+
+
+    <!-- ===== 10. POLÍTICAS PÚBLICAS ===== -->
+    <h2 class="section-header">10. Implicaciones para la Política Pública y la Estrategia Nacional</h2>
+
+    <p>
+      Los datos de las Naciones Unidas son señales de alerta para la planificación nacional. La Argentina de 2050 será radicalmente distinta a la de 1950, y las políticas diseñadas para una población joven y en crecimiento ya no son funcionales.
+    </p>
+
+    <h4>1. Sistema de Previsión Social</h4>
+    <ul>
+      <li><strong>Dependencia creciente:</strong> La fuerza laboral comenzará a contraerse en términos relativos.</li>
+      <li><strong>Financiamiento comprometido:</strong> Las pensiones y la salud de adultos mayores requerirán reformas profundas.</li>
+      <li><strong>Productividad como clave:</strong> Los países con fecundidad por debajo del reemplazo deben invertir en aumentar la productividad por trabajador.<sup>1</sup></li>
+    </ul>
+
+    <h4>2. Políticas Pronatalistas</h4>
+    <ul>
+      <li><strong>Incentivos fiscales:</strong> Subsidios para el cuidado infantil y licencias parentales extendidas.<sup>6</sup></li>
+      <li><strong>Reducir el «costo de oportunidad»:</strong> Apoyar a familias urbanas limitadas por factores económicos y habitacionales.</li>
+      <li><strong>Lecciones internacionales:</strong> Países con tradiciones culturales similares han explorado estas herramientas con efectos limitados pero positivos.</li>
+    </ul>
+
+    <h4>3. Migración como Recurso Estratégico</h4>
+    <ul>
+      <li><strong>Atracción de talento:</strong> Migrantes jóvenes y calificados podrían actuar como un «balón de oxígeno» para el bono demográfico moribundo.</li>
+      <li><strong>Integración efectiva:</strong> Particularmente de la población venezolana y del MERCOSUR.<sup>24</sup></li>
+      <li><strong>Visión geopolítica:</strong> Considerar la migración como un recurso estratégico, no solo humanitario.</li>
+    </ul>
+
+
+    <!-- ===== 11. CONCLUSIONES ===== -->
+    <h2 class="section-header">11. Conclusiones</h2>
+
+    <p>
+      La investigación exhaustiva de los informes de la División de Población de la ONU revela que Argentina se encuentra en una encrucijada demográfica. El país está transitando de ser una nación joven y receptora a ser una sociedad madura, altamente urbanizada y con riesgos de contracción poblacional antes de que finalice el siglo XXI.
+    </p>
+
+    <p>
+      A diferencia del mundo, que todavía crecerá durante sesenta años más, Argentina y el Cono Sur están alcanzando la madurez demográfica de forma acelerada. La caída de la fecundidad a 1,5 hijos por mujer es un indicador de cambios sociales estructurales que requieren una respuesta política coherente.<sup>7</sup>
+    </p>
+
+    <div class="callout">
+      <div class="callout-title">🎯 Reflexión Final</div>
+      <p>La capacidad del Estado argentino para adaptarse a una población estancada, mejorar la distribución territorial y gestionar los flujos migratorios definirá su relevancia geopolítica en el escenario global de finales de siglo. El pico poblacional mundial se acerca, y Argentina es una de las naciones que ya está sintiendo el frío del invierno demográfico antes de lo esperado.</p>
+    </div>
+
+
+    <!-- ===== REFERENCES ===== -->
+    <div class="references">
+      <h4>Obras Citadas</h4>
+      <ol class="ref-list">
+        <li>Ten key messages — Population Division | <a href="https://population.un.org/wpp/assets/Files/WPP2024_Key-Messages.pdf">population.un.org</a></li>
+        <li>World Population Prospects 2024 — the United Nations <a href="https://www.un.org/development/desa/pd/sites/www.un.org.development.desa.pd/files/undesa_pd_2024_wpp_2024_advance_unedited_0.pdf">un.org</a></li>
+        <li>World Population Prospects 2024 — the United Nations <a href="https://www.un.org/development/desa/pd/world-population-prospects-2024">un.org</a></li>
+        <li>World Population Prospects 2024: Methodology — <a href="https://population.un.org/wpp/assets/Files/WPP2024_Methodology-Report_Final.pdf">population.un.org</a></li>
+        <li>Demographics of Argentina — <a href="https://en.wikipedia.org/wiki/Demographics_of_Argentina">Wikipedia</a></li>
+        <li>Demographic Projections for Argentina — <a href="https://www.scielo.org.mx/scielo.php?pid=S1665-89062023000100104&script=sci_arttext&tlng=en">SciELO</a></li>
+        <li>Argentina Population Pyramid 2025 — <a href="https://www.populationpyramids.org/argentina">populationpyramids.org</a></li>
+        <li>Peak global population — <a href="https://ourworldindata.org/un-population-2024-revision">Our World in Data</a></li>
+        <li>Intergenerational relations — <a href="https://unece.org/sites/default/files/2024-11/Intergenerational%20relations%20Creating%20a%20world%20for%20all%20ages.pdf">UNECE</a></li>
+        <li>List of countries by past and projected future population — <a href="https://en.wikipedia.org/wiki/List_of_countries_by_past_and_projected_future_population">Wikipedia</a></li>
+        <li>Population and Vital Statistics Report — <a href="https://unstats.un.org/unsd/demographic-social/products/vitstats/sets/Series_A_2025.pdf">UNSD</a></li>
+        <li>Human population projections — <a href="https://en.wikipedia.org/wiki/Human_population_projections">Wikipedia</a></li>
+        <li>Extending WID Population Series: Projections 2024-2100 — <a href="https://prod.wid.world/www-site/uploads/2024/12/WorldInequalityLab_TechnicalNote_2024_12_Extending-WID-Population-Series_Projections-2024-2100-Age-Gender-Breakdowns_Final.pdf">World Inequality Database</a></li>
+        <li>Argentina — <a href="https://data.who.int/countries/032">WHO Data</a></li>
+        <li>Argentina Population (2026) — <a href="https://www.worldometers.info/world-population/argentina-population/">Worldometer</a></li>
+        <li>Argentina Population 2025 — <a href="https://www.unfpa.org/data/world-population/AR">UNFPA</a></li>
+        <li>Total fertility rate — <a href="https://en.wikipedia.org/wiki/Total_fertility_rate">Wikipedia</a></li>
+        <li>Beyond 8 Billion — <a href="https://www.populationinstitute.org/wp-content/uploads/2025/04/8-billion-population-projections.pdf">Population Institute</a></li>
+        <li>Mexico Demographic Environment Dashboard — <a href="https://www.scribd.com/document/936028089/Mexico-Demographic-Environment-Dashboard">Scribd</a></li>
+        <li>World Population Dashboard — <a href="https://www.unfpa.org/data/world-population-dashboard">UNFPA</a></li>
+        <li>Changing population age structures — <a href="https://www.un.org/development/desa/pd/sites/www.un.org.development.desa.pd/files/files/documents/2021/Dec/changing_population_age_structures.pdf">UN DESA</a></li>
+        <li>Life Expectancy by Race or Skin Color in Brazil — <a href="https://imdsbrasil.org/wp-content/uploads/2024/12/ImdsA008-2024-LifeExpectancyRaceOrSkinColorBrazil-1.pdf">IMDS Brasil</a></li>
+        <li>World Population Prospects 2024: Summary of Results — <a href="https://population.un.org/wpp/assets/Files/WPP2024_Summary-of-Results.pdf">population.un.org</a></li>
+        <li>Latin America and the Caribbean — <a href="https://worldmigrationreport.iom.int/what-we-do/world-migration-report-2024-chapter-3/latin-america-and-caribbean">OIM World Migration Report</a></li>
+        <li>UN Expert Group Meeting — Migration trends in Latin America — <a href="https://www.un.org/development/desa/dspd/wp-content/uploads/sites/22/2022/10/Rosario-Esteinou-Migration-trends-in-Latin-America-and-the-Caribbean.pdf">UN DESA</a></li>
+        <li>Interactive World Migration Report 2024 — <a href="https://worldmigrationreport.iom.int/msite/wmr-2024-interactive/">IOM</a></li>
+        <li>Latin America Population 2026 — <a href="https://worldpopulationreview.com/continents/latin-america">World Population Review</a></li>
+        <li>World Urbanization Prospects 2025 — <a href="https://population.un.org/wup/assets/Publications/undesa_pd_2025_faq_wup25.pdf">Population Division</a></li>
+        <li>World Urbanization Prospects 2025: Summary — <a href="https://population.un.org/wup/assets/Publications/undesa_pd_2025_wup2025_summary_of_results_final.pdf">Population Division</a></li>
+        <li>UNdata — Argentina Total Population — <a href="http://data.un.org/Data.aspx?q=argentina&d=PopDiv&f=variableID:12;crID:32">UNdata</a></li>
+      </ol>
+    </div>
+
+    <div class="page-footer">
+      Powered by <strong>Colossus Lab</strong> · colossuslab.tech
+    </div>
+
+  </div>
+
+</body>
+</html>
