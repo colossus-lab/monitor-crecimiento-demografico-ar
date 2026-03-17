@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1, viewport-fit=cover">
+    <title>Crecimiento Demográfico — Argentina vs el Mundo | Colossus Lab</title>
+    <meta name="description" content="Dashboard de análisis demográfico de Argentina en contexto global. Datos de UN WPP 2024. Powered by Colossus Lab.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        *{box-sizing:border-box}body{font-family:'Inter',sans-serif;overflow-x:hidden}
+        @keyframes fadeInUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+        @keyframes pulseGlow{0%,100%{box-shadow:0 0 0 0 rgba(59,130,246,.4)}50%{box-shadow:0 0 15px 6px rgba(59,130,246,.15)}}
+        .animate-fade-in-up{animation:fadeInUp .6s ease-out forwards;opacity:0}
+        .delay-1{animation-delay:.1s}.delay-2{animation-delay:.2s}.delay-3{animation-delay:.3s}.delay-4{animation-delay:.4s}
+        .card-hover{transition:transform .3s,box-shadow .3s}.card-hover:hover{transform:translateY(-3px);box-shadow:0 12px 30px rgba(0,0,0,.3)}
+        .tab-content{display:none}.tab-content.active{display:block}
+        .tab-pill{transition:all .3s}.tab-pill.active{background:#3B82F6;color:#fff}
+        .glass-nav{backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+        .accent-blue{color:#3B82F6}.accent-emerald{color:#10B981}.accent-amber{color:#F59E0B}
+        .stat-card{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08);border-radius:1.5rem;padding:1.5rem}
+        .stat-card:hover{border-color:rgba(59,130,246,.4)}
+        ::-webkit-scrollbar{height:4px}::-webkit-scrollbar-track{background:transparent}::-webkit-scrollbar-thumb{background:#334155;border-radius:2px}
+        .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s cubic-bezier(.16,1,.3,1),transform .7s cubic-bezier(.16,1,.3,1)}
+        .reveal.visible{opacity:1;transform:translateY(0)}
+        .reveal-delay-1{transition-delay:.1s}.reveal-delay-2{transition-delay:.2s}.reveal-delay-3{transition-delay:.3s}.reveal-delay-4{transition-delay:.4s}
+        .theme-toggle-btn{display:flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:10px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);color:#94a3b8;cursor:pointer;transition:all .3s;margin-left:auto;margin-right:.5rem;flex-shrink:0}
+        .theme-toggle-btn:hover{background:rgba(255,255,255,.12);color:#f1f5f9;transform:scale(1.05)}
+        .theme-icon-moon{display:none}[data-theme="light"] .theme-icon-sun{display:none}[data-theme="light"] .theme-icon-moon{display:block}
+        [data-theme="light"] body{background:#f0f4f8!important;color:#334155!important}
+        [data-theme="light"] .bg-slate-950{background-color:#f0f4f8!important}
+        [data-theme="light"] .text-slate-300{color:#475569!important}[data-theme="light"] .text-slate-400{color:#64748b!important}
+        [data-theme="light"] .text-slate-500{color:#94a3b8!important}[data-theme="light"] .text-white{color:#0f172a!important}
+        [data-theme="light"] .glass-nav{background:rgba(255,255,255,.85)!important;border-color:rgba(0,0,0,.08)!important}
+        [data-theme="light"] .tab-pill{color:#475569!important}[data-theme="light"] .tab-pill:hover{color:#0f172a!important}
+        [data-theme="light"] .tab-pill.active{background:#3B82F6!important;color:#fff!important}
+        [data-theme="light"] .stat-card{background:rgba(255,255,255,.8)!important;border-color:rgba(0,0,0,.08)!important;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+        [data-theme="light"] .stat-card:hover{border-color:rgba(59,130,246,.3)!important;box-shadow:0 4px 12px rgba(0,0,0,.08)}
+        [data-theme="light"] [class*="bg-white/[0.03"]{background:rgba(255,255,255,.7)!important}
+        [data-theme="light"] [class*="border-white/10"],[data-theme="light"] [class*="border-white/5"]{border-color:rgba(0,0,0,.08)!important}
+        [data-theme="light"] [class*="bg-white/5"]{background:rgba(0,0,0,.03)!important}
+        [data-theme="light"] .card-hover:hover{box-shadow:0 12px 30px rgba(0,0,0,.08)!important}
+        [data-theme="light"] .font-black{color:#0f172a}
+        [data-theme="light"] .theme-toggle-btn{background:rgba(0,0,0,.05);border-color:rgba(0,0,0,.1);color:#64748b}
+        [data-theme="light"] ::-webkit-scrollbar-track{background:#e2e8f0}[data-theme="light"] ::-webkit-scrollbar-thumb{background:#cbd5e1}
+        body,.glass-nav,.stat-card,.card-hover,.theme-toggle-btn{transition:background-color .3s ease,color .3s ease,border-color .3s ease,box-shadow .3s ease}
+        @media(max-width:768px){
+            nav .max-w-7xl{flex-wrap:wrap;padding:.5rem .5rem 0;gap:0;justify-content:center}
+            nav .max-w-7xl>.flex.items-center.gap-3{width:100%;justify-content:center;padding:.25rem 0 .2rem}
+            .theme-toggle-btn{position:absolute;right:.75rem;top:.55rem;width:30px;height:30px;margin:0}
+            #nav-tabs{width:100%;order:10;display:flex;flex-wrap:wrap;justify-content:center;gap:.25rem;padding:0 .25rem .35rem;overflow:visible}
+            #nav-tabs .tab-pill{padding:.28rem .5rem;font-size:.56rem;flex-shrink:0}
+            nav{position:fixed}.stat-card{padding:.85rem;border-radius:1rem}
+            main.pt-20{padding-top:6.5rem!important}.mb-16{margin-bottom:1.5rem!important}
+            .mb-6{margin-bottom:.75rem!important}.py-8{padding-top:.75rem!important;padding-bottom:.75rem!important}
+            table{font-size:.75rem}table th,table td{padding:.375rem .5rem}
+        }
+        @media(max-width:480px){.stat-card{padding:.75rem}}
+    </style>
+</head>
+<body class="bg-slate-950 text-slate-300 min-h-screen">
+
+<!-- NAVBAR -->
+<nav id="navbar" class="fixed top-0 left-0 right-0 z-50 glass-nav bg-slate-950/80 border-b border-white/5 transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between">
+        <div class="flex items-center gap-3">
+            <span class="text-2xl">📊</span>
+            <span class="font-black text-white text-sm tracking-tight">Demografía Argentina</span>
+        </div>
+        <button onclick="toggleTheme()" class="theme-toggle-btn" title="Cambiar modo" aria-label="Cambiar modo">
+            <svg class="theme-icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+            <svg class="theme-icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <div class="flex gap-1 overflow-x-auto pb-1" id="nav-tabs">
+            <button onclick="switchTab('inicio')" class="tab-pill active px-3 py-1.5 rounded-full text-xs font-bold whitespace-nowrap" data-tab="inicio">Inicio</button>
+            <button onclick="switchTab('global')" class="tab-pill px-3 py-1.5 rounded-full text-xs font-bold text-slate-400 hover:text-white whitespace-nowrap" data-tab="global">Población Global</button>
+            <button onclick="switchTab('fecundidad')" class="tab-pill px-3 py-1.5 rounded-full text-xs font-bold text-slate-400 hover:text-white whitespace-nowrap" data-tab="fecundidad">Fecundidad</button>
+            <button onclick="switchTab('longevidad')" class="tab-pill px-3 py-1.5 rounded-full text-xs font-bold text-slate-400 hover:text-white whitespace-nowrap" data-tab="longevidad">Longevidad</button>
+            <button onclick="switchTab('estructura')" class="tab-pill px-3 py-1.5 rounded-full text-xs font-bold text-slate-400 hover:text-white whitespace-nowrap" data-tab="estructura">Estructura Etaria</button>
+            <button onclick="switchTab('proyecciones')" class="tab-pill px-3 py-1.5 rounded-full text-xs font-bold text-slate-400 hover:text-white whitespace-nowrap" data-tab="proyecciones">Proyecciones 2100</button>
+        </div>
+    </div>
+</nav>
+
+<main class="pt-20">
+
+<!-- TAB 1: INICIO -->
+<section id="tab-inicio" class="tab-content active">
+    <div class="max-w-7xl mx-auto px-4 py-8 md:py-12">
+        <div class="text-center mb-16 animate-fade-in-up">
+            <div class="inline-block px-4 py-1.5 mb-6 bg-blue-500/10 border border-blue-500/20 text-blue-400 text-[10px] font-bold uppercase tracking-widest rounded-full">Powered by Colossus Lab · UN WPP 2024</div>
+            <h1 class="text-3xl sm:text-4xl md:text-7xl font-black text-white leading-tight tracking-tighter mb-4 md:mb-6">
+                <span class="decrypt-text" data-text="Dinámica Poblacional">Dinámica Poblacional</span><br>
+                <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-emerald-400 to-amber-400 decrypt-text" data-text="Argentina Siglo XXI.">Argentina Siglo XXI.</span>
+            </h1>
+            <p class="text-lg md:text-xl text-slate-400 max-w-3xl mx-auto font-light leading-relaxed">
+                Argentina tiene <span class="countup font-bold text-white" data-to="45.7" data-decimals="1">0</span>M de habitantes. Con una tasa de fecundidad de <span class="countup font-bold text-white" data-to="1.50" data-decimals="2">0</span> hijos por mujer, el país enfrenta un invierno demográfico antes de lo esperado. Este dashboard cruza todos los datos de la ONU para trazar el mapa del desafío.
+            </p>
+        </div>
+
+        <!-- KPIs -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-12">
+            <div class="stat-card card-hover reveal reveal-delay-1">
+                <div class="text-3xl md:text-4xl font-black accent-blue mb-1"><span class="countup" data-to="45.7" data-decimals="1" data-suffix="M">0</span></div>
+                <div class="text-[10px] font-bold text-white uppercase tracking-widest mb-1">Población 2024</div>
+                <p class="text-xs text-slate-500">+169% desde 1950</p>
+            </div>
+            <div class="stat-card card-hover reveal reveal-delay-2">
+                <div class="text-3xl md:text-4xl font-black accent-emerald mb-1"><span class="countup" data-to="1.50" data-decimals="2">0</span></div>
+                <div class="text-[10px] font-bold text-white uppercase tracking-widest mb-1">Tasa de Fecundidad</div>
+                <p class="text-xs text-slate-500">Por debajo del reemplazo (2.1)</p>
+            </div>
+            <div class="stat-card card-hover reveal reveal-delay-3">
+                <div class="text-3xl md:text-4xl font-black accent-amber mb-1"><span class="countup" data-to="78.8" data-decimals="1">0</span></div>
+                <div class="text-[10px] font-bold text-white uppercase tracking-widest mb-1">Esperanza de Vida</div>
+                <p class="text-xs text-slate-500">+5.5 años vs promedio mundial</p>
+            </div>
+            <div class="stat-card card-hover reveal reveal-delay-4">
+                <div class="text-3xl md:text-4xl font-black text-purple-400 mb-1"><span class="countup" data-to="33.9" data-decimals="1">0</span></div>
+                <div class="text-[10px] font-bold text-white uppercase tracking-widest mb-1">Edad Mediana</div>
+                <p class="text-xs text-slate-500">Población madura</p>
+            </div>
+        </div>
+
+        <!-- Synthesis -->
+        <div class="max-w-4xl mx-auto bg-white/[0.03] border border-white/10 rounded-3xl p-8 md:p-12 animate-fade-in-up">
+            <h3 class="text-xl font-bold text-white mb-6">📊 Síntesis del Informe</h3>
+            <div class="space-y-4 text-sm leading-relaxed">
+                <p>Argentina se sitúa en una <strong class="text-white">encrucijada demográfica</strong>. A diferencia del mundo, que todavía crecerá durante sesenta años más, el país y el Cono Sur están alcanzando la madurez demográfica de forma acelerada.</p>
+                <p>La probabilidad de que la población global alcance su máximo dentro del siglo XXI ha ascendido al <strong class="text-white">80%</strong>, un cambio drástico respecto al 30% de hace una década. Para Argentina, el pico se proyecta a <strong class="text-white">mediados de siglo</strong>, seguido de un descenso a 38.2 millones en 2100.</p>
+                <p>El <strong class="text-white">déficit anual de nacimientos</strong> supera los 320.000, y el «bono demográfico» se agotará en 10 a 20 años. El desafío: evitar <strong class="text-emerald-400">envejecer antes de enriquecerse</strong>.</p>
+                <p class="text-white font-bold italic border-l-4 border-blue-600 pl-6 text-base">"El pico poblacional mundial se acerca, y Argentina es una de las naciones que ya está sintiendo el frío del invierno demográfico antes de lo esperado."</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- TAB 2: POBLACIÓN GLOBAL -->
+<section id="tab-global" class="tab-content">
+    <div class="max-w-7xl mx-auto px-4 py-8 md:py-12">
+        <div class="text-center mb-12">
+            <h2 class="text-3xl md:text-5xl font-black text-white tracking-tighter mb-3">Población Global y Regional</h2>
+            <p class="text-slate-400 max-w-2xl mx-auto">Proyecciones de la ONU (WPP 2024): el mundo alcanzará 10.300 millones a mediados de los 2080, pero la distribución regional será radicalmente diferente.</p>
+        </div>
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-12">
+            <div class="stat-card card-hover text-center"><div class="text-3xl font-black accent-blue mb-1">80%</div><div class="text-[10px] font-bold text-white uppercase tracking-widest">Prob. Pico en S.XXI</div></div>
+            <div class="stat-card card-hover text-center"><div class="text-3xl font-black accent-emerald mb-1">10.3B</div><div class="text-[10px] font-bold text-white uppercase tracking-widest">Pico Global ~2080</div></div>
+            <div class="stat-card card-hover text-center"><div class="text-3xl font-black accent-amber mb-1">63</div><div class="text-[10px] font-bold text-white uppercase tracking-widest">Países en Declive</div></div>
+            <div class="stat-card card-hover text-center"><div class="text-3xl font-black text-red-400 mb-1">-3.4%</div><div class="text-[10px] font-bold text-white uppercase tracking-widest">LATAM 2024→2100</div></div>
+        </div>
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-12">
+            <div class="bg-white/[0.03] border border-white/10 rounded-3xl p-6">
+                <h3 class="text-lg font-bold text-white mb-2">Proyecciones Regionales 2024 → 2100</h3>
+                <p class="text-xs text-slate-500 mb-4">Millones de habitantes — Variante media UN</p>
+                <div class="h-[350px]"><canvas id="chart-regional"></canvas></div>
+            </div>
+            <div class="bg-white/[0.03] border border-white/10 rounded-3xl p-6">
+                <h3 class="text-lg font-bold text-white mb-2">Cambio Relativo 2024 → 2100</h3>
+                <p class="text-xs text-slate-500 mb-4">% de cambio por región</p>
+                <div class="h-[350px]"><canvas id="chart-cambio-regional"></canvas></div>
+            </div>
+        </div>
+        <!-- Argentina Historical -->
+        <div class="bg-white/[0.03] border border-white/10 rounded-3xl p-6 mb-12 overflow-x-auto">
+            <h3 class="text-lg font-bold text-white mb-4">Argentina — Evolución Histórica</h3>
+            <table class="w-full text-sm min-w-[500px]">
+                <thead><tr class="text-left text-xs uppercase tracking-widest text-slate-500 border-b border-white/10">
+                    <th class="pb-3 pr-4">Año</th><th class="pb-3 pr-4 text-right">Población</th><th class="pb-3 pr-4 text-right">Cambio % Anual</th><th class="pb-3 pr-4 text-right">Natalidad (‰)</th><th class="pb-3 text-right">Mortalidad (‰)</th>
+                </tr></thead>
+                <tbody class="text-slate-300">
+                    <tr class="border-b border-white/5"><td class="py-2 pr-4 font-medium text-white">1950</td><td class="text-right">17.018.036</td><td class="text-right">—</td><td class="text-right">25,2</td><td class="text-right">11,0</td></tr>
+                    <tr class="border-b border-white/5"><td class="py-2 pr-4 font-medium text-white">1970</td><td class="text-right">23.878.327</td><td class="text-right">1,55%</td><td class="text-right">22,1</td><td class="text-right">9,1</td></tr>
+                    <tr class="border-b border-white/5"><td class="py-2 pr-4 font-medium text-white">1990</td><td class="text-right">32.755.901</td><td class="text-right">1,46%</td><td class="text-right">21,4</td><td class="text-right">8,2</td></tr>
+                    <tr class="border-b border-white/5"><td class="py-2 pr-4 font-medium text-white">2010</td><td class="text-right">41.288.694</td><td class="text-right">1,03%</td><td class="text-right">17,5</td><td class="text-right">7,7</td></tr>
+                    <tr class="border-b border-white/5"><td class="py-2 pr-4 font-medium text-white">2020</td><td class="text-right">45.191.965</td><td class="text-right">0,78%</td><td class="text-right">12,0</td><td class="text-right">8,5</td></tr>
+                    <tr><td class="py-2 pr-4 font-bold text-white">2024 (Est.)</td><td class="text-right font-bold text-white">45.696.159</td><td class="text-right font-bold text-white">0,35%</td><td class="text-right">9,9</td><td class="text-right">7,6</td></tr>
+                </tbody>
+            </table>
+            <p class="text-[10px] text-slate-600 mt-3">Fuente: UN WPP 2024 e informes de INDEC</p>
+        </div>
+    </div>
+</section>
+
+<!-- TAB 3: FECUNDIDAD -->
+<section id="tab-fecundidad" class="tab-content">
+    <div class="max-w-7xl mx-auto px-4 py-8 md:py-12">
+        <div class="text-center mb-12">
+            <h2 class="text-3xl md:text-5xl font-black text-white tracking-tighter mb-3">Fecundidad y Natalidad</h2>
+            <p class="text-slate-400 max-w-2xl mx-auto">La TFR global cayó de 3.3 (1990) a 2.3 (2024). Argentina bajó de 2.35 (2015) a 1.50 (2025), por debajo del reemplazo.</p>
+        </div>
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-12">
+            <div class="bg-white/[0.03] border border-white/10 rounded-3xl p-6">
+                <h3 class="text-lg font-bold text-white mb-2">TFR por País — Cono Sur + México</h3>
+                <p class="text-xs text-slate-500 mb-4">Hijos por mujer (2024 estimado)</p>
+                <div class="h-[350px]"><canvas id="chart-tfr"></canvas></div>
+            </div>
+            <div class="bg-white/[0.03] border border-white/10 rounded-3xl p-6">
+                <h3 class="text-lg font-bold text-white mb-2">Perfil Demográfico Comparado</h3>
+                <p class="text-xs text-slate-500 mb-4">Edad mediana y % población 65+</p>
+                <div class="h-[350px]"><canvas id="chart-perfil"></canvas></div>
+            </div>
+        </div>
+        <!-- Causes -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+            <div class="bg-white/[0.03] border border-white/10 rounded-3xl p-6 card-hover">
+                <div class="text-3xl mb-3">🎓</div>
+                <h3 class="text-lg font-bold text-white mb-2">Educación Superior</h3>
+                <p class="text-sm">Mayor acceso de mujeres a la educación universitaria retrasa la maternidad y reduce el número de hijos.</p>
+            </div>
+            <div class="bg-white/[0.03] border border-white/10 rounded-3xl p-6 card-hover">
+                <div class="text-3xl mb-3">💊</div>
+                <h3 class="text-lg font-bold text-white mb-2">Anticoncepción</h3>
+                <p class="text-sm">El <strong class="text-white">95%</strong> de la demanda de métodos anticonceptivos modernos está satisfecha en Argentina.</p>
+            </div>
+            <div class="bg-white/[0.03] border border-white/10 rounded-3xl p-6 card-hover">
+                <div class="text-3xl mb-3">👶</div>
+                <h3 class="text-lg font-bold text-white mb-2">Embarazo Adolescente</h3>
+                <p class="text-sm">Reducido a <strong class="text-white">26 por cada 1.000</strong> niñas (15-19). Un avance en derechos que reduce nacimientos totales.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- TAB 4: LONGEVIDAD -->
+<section id="tab-longevidad" class="tab-content">
+    <div class="max-w-7xl mx-auto px-4 py-8 md:py-12">
+        <div class="text-center mb-12">
+            <h2 class="text-3xl md:text-5xl font-black text-white tracking-tighter mb-3">Longevidad y Salud</h2>
+            <p class="text-slate-400 max-w-2xl mx-auto">Argentina supera en 5 años la esperanza de vida global, pero los últimos 15-17 años de vida transcurren con enfermedad crónica.</p>
+        </div>
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-12">
+            <div class="stat-card card-hover text-center"><div class="text-3xl font-black accent-blue mb-1">78.8</div><div class="text-[10px] font-bold text-white uppercase tracking-widest">Esperanza ARG</div></div>
+            <div class="stat-card card-hover text-center"><div class="text-3xl font-black text-pink-400 mb-1">82.0</div><div class="text-[10px] font-bold text-white uppercase tracking-widest">Mujeres ARG</div></div>
+            <div class="stat-card card-hover text-center"><div class="text-3xl font-black accent-emerald mb-1">75.8</div><div class="text-[10px] font-bold text-white uppercase tracking-widest">Hombres ARG</div></div>
+            <div class="stat-card card-hover text-center"><div class="text-3xl font-black text-red-400 mb-1">9.71%</div><div class="text-[10px] font-bold text-white uppercase tracking-widest">Gasto Salud/PIB</div></div>
+        </div>
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-12">
+            <div class="bg-white/[0.03] border border-white/10 rounded-3xl p-6">
+                <h3 class="text-lg font-bold text-white mb-2">Esperanza de Vida por Género</h3>
+                <p class="text-xs text-slate-500 mb-4">Argentina vs Latinoamérica vs Mundo (2025 est.)</p>
+                <div class="h-[350px]"><canvas id="chart-esperanza"></canvas></div>
+            </div>
+            <div class="bg-white/[0.03] border border-white/10 rounded-3xl p-6">
+                <h3 class="text-lg font-bold text-white mb-4">Implicaciones</h3>
+                <div class="space-y-4 text-sm">
+                    <div class="flex gap-3"><div class="w-8 h-8 rounded-lg bg-pink-500/20 flex items-center justify-center text-pink-400 text-sm font-bold shrink-0">♀</div><div><div class="text-sm font-bold text-white">Feminización de la Vejez</div><p class="text-xs text-slate-400">Brecha de +6 años genera mayor viudez y dependencia femenina en la tercera edad.</p></div></div>
+                    <div class="flex gap-3"><div class="w-8 h-8 rounded-lg bg-red-500/20 flex items-center justify-center text-red-400 text-sm font-bold shrink-0">💰</div><div><div class="text-sm font-bold text-white">Presión sobre el Sistema de Salud</div><p class="text-xs text-slate-400">9.71% del PIB en salud — uno de los más altos de LATAM. Carga girada a enfermedades crónicas.</p></div></div>
+                    <div class="flex gap-3"><div class="w-8 h-8 rounded-lg bg-amber-500/20 flex items-center justify-center text-amber-400 text-sm font-bold shrink-0">⏳</div><div><div class="text-sm font-bold text-white">HALE en Retroceso</div><p class="text-xs text-slate-400">Esperanza de vida saludable en las Américas: 63.2 años. Los argentinos viven más, pero no necesariamente mejor.</p></div></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- TAB 5: ESTRUCTURA ETARIA -->
+<section id="tab-estructura" class="tab-content">
+    <div class="max-w-7xl mx-auto px-4 py-8 md:py-12">
+        <div class="text-center mb-12">
+            <h2 class="text-3xl md:text-5xl font-black text-white tracking-tighter mb-3">Estructura por Edad</h2>
+            <p class="text-slate-400 max-w-2xl mx-auto">La pirámide poblacional argentina pasó de triángulo a columna. El bono demográfico se agota en 10 a 20 años.</p>
+        </div>
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-12">
+            <div class="bg-white/[0.03] border border-white/10 rounded-3xl p-6">
+                <h3 class="text-lg font-bold text-white mb-2">Segmentos de Edad (2025)</h3>
+                <p class="text-xs text-slate-500 mb-4">Argentina vs Brasil vs Mundo</p>
+                <div class="h-[350px]"><canvas id="chart-edades"></canvas></div>
+            </div>
+            <div class="bg-white/[0.03] border border-white/10 rounded-3xl p-6">
+                <h3 class="text-lg font-bold text-white mb-2">Edad Mediana Comparada</h3>
+                <p class="text-xs text-slate-500 mb-4">Años</p>
+                <div class="h-[350px]"><canvas id="chart-mediana"></canvas></div>
+            </div>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
+            <div class="bg-amber-500/5 border border-amber-500/20 rounded-3xl p-6">
+                <h4 class="text-lg font-bold text-amber-400 mb-3">⏳ Bono Demográfico en Extinción</h4>
+                <p class="text-sm mb-3">A Argentina le restan entre <strong class="text-white">10 y 20 años</strong> para aprovechar la ventana de oportunidad donde la población en edad laboral (15-64) es máxima.</p>
+                <p class="text-sm text-slate-500">Para 2040, la población mayor de 60 superará a los menores de 15 en toda LATAM.</p>
+            </div>
+            <div class="bg-red-500/5 border border-red-500/20 rounded-3xl p-6">
+                <h4 class="text-lg font-bold text-red-400 mb-3">🧊 «Envejecer Antes de Enriquecerse»</h4>
+                <p class="text-sm mb-3">El estancamiento de productividad, combinado con el fin del bono demográfico, podría llevar a Argentina a una situación similar a la de <strong class="text-white">Rusia o China</strong>.</p>
+                <p class="text-sm text-slate-500">La edad mediana sube a un ritmo de 2.5 años por década.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- TAB 6: PROYECCIONES 2100 -->
+<section id="tab-proyecciones" class="tab-content">
+    <div class="max-w-7xl mx-auto px-4 py-8 md:py-12">
+        <div class="text-center mb-12">
+            <h2 class="text-3xl md:text-5xl font-black text-white tracking-tighter mb-3">Proyecciones hacia el 2100</h2>
+            <p class="text-slate-400 max-w-2xl mx-auto">El futuro demográfico de Argentina depende críticamente de la evolución de la fecundidad en los próximos 20 años.</p>
+        </div>
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-12">
+            <div class="bg-white/[0.03] border border-white/10 rounded-3xl p-6">
+                <h3 class="text-lg font-bold text-white mb-2">Escenarios de Población Argentina</h3>
+                <p class="text-xs text-slate-500 mb-4">6 variantes — UN WPP 2024 (Millones)</p>
+                <div class="h-[400px]"><canvas id="chart-escenarios"></canvas></div>
+            </div>
+            <div class="bg-white/[0.03] border border-white/10 rounded-3xl p-6">
+                <h3 class="text-lg font-bold text-white mb-2">Urbanización y Concentración</h3>
+                <p class="text-xs text-slate-500 mb-4">Principales aglomerados urbanos (Millones)</p>
+                <div class="h-[400px]"><canvas id="chart-ciudades"></canvas></div>
+            </div>
+        </div>
+        <!-- Migration -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-12">
+            <div class="bg-white/[0.03] border border-white/10 rounded-3xl p-6">
+                <h3 class="text-lg font-bold text-white mb-2">Stock Migratorio en Argentina</h3>
+                <p class="text-xs text-slate-500 mb-4">Principales orígenes (2020)</p>
+                <div class="h-[300px]"><canvas id="chart-migracion"></canvas></div>
+            </div>
+            <div class="bg-white/[0.03] border border-white/10 rounded-3xl p-6">
+                <h3 class="text-lg font-bold text-white mb-4">Escenarios Numéricos</h3>
+                <table class="w-full text-sm">
+                    <thead><tr class="text-left text-xs uppercase tracking-widest text-slate-500 border-b border-white/10">
+                        <th class="pb-3 pr-4">Variante</th><th class="pb-3 text-right">2050</th><th class="pb-3 text-right">2100</th>
+                    </tr></thead>
+                    <tbody class="text-slate-300">
+                        <tr class="border-b border-white/5"><td class="py-2 pr-4 font-medium text-white">Media</td><td class="text-right">48.2M</td><td class="text-right">38.2M</td></tr>
+                        <tr class="border-b border-white/5"><td class="py-2 pr-4 font-medium text-emerald-400">Alta</td><td class="text-right">52.5M</td><td class="text-right">55.8M</td></tr>
+                        <tr class="border-b border-white/5"><td class="py-2 pr-4 font-medium text-red-400">Baja</td><td class="text-right">44.1M</td><td class="text-right">25.1M</td></tr>
+                        <tr class="border-b border-white/5"><td class="py-2 pr-4 font-medium text-blue-400">Reemplazo Inst.</td><td class="text-right">49.8M</td><td class="text-right">59.1M</td></tr>
+                        <tr class="border-b border-white/5"><td class="py-2 pr-4 font-medium text-amber-400">Migración Cero</td><td class="text-right">48.1M</td><td class="text-right">38.1M</td></tr>
+                        <tr><td class="py-2 pr-4 font-medium text-purple-400">Fecundidad Cte.</td><td class="text-right">47.2M</td><td class="text-right">36.4M</td></tr>
+                    </tbody>
+                </table>
+                <p class="text-[10px] text-slate-600 mt-3">Fuente: United Nations Data Portal — Query Argentina 2024</p>
+            </div>
+        </div>
+        <!-- Policy -->
+        <div class="bg-gradient-to-r from-emerald-500/10 to-blue-500/10 border border-emerald-500/20 rounded-3xl p-8">
+            <h3 class="text-lg font-bold text-white mb-4">🎯 Implicaciones para la Política Pública</h3>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="flex gap-3"><div class="w-8 h-8 rounded-lg bg-blue-500/20 flex items-center justify-center text-blue-400 text-sm font-bold shrink-0">1</div><div><div class="text-sm font-bold text-white">Previsión Social</div><p class="text-xs text-slate-400">Reformar pensiones y salud ante la caída de la ratio trabajadores/jubilados. Invertir en productividad por trabajador.</p></div></div>
+                <div class="flex gap-3"><div class="w-8 h-8 rounded-lg bg-emerald-500/20 flex items-center justify-center text-emerald-400 text-sm font-bold shrink-0">2</div><div><div class="text-sm font-bold text-white">Políticas Pronatalistas</div><p class="text-xs text-slate-400">Incentivos fiscales, subsidios para cuidado infantil y licencias parentales. Reducir el costo de oportunidad de tener hijos.</p></div></div>
+                <div class="flex gap-3"><div class="w-8 h-8 rounded-lg bg-amber-500/20 flex items-center justify-center text-amber-400 text-sm font-bold shrink-0">3</div><div><div class="text-sm font-bold text-white">Migración Estratégica</div><p class="text-xs text-slate-400">Atraer migrantes jóvenes y calificados como «balón de oxígeno» para el bono demográfico moribundo.</p></div></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="border-t border-white/5 py-8 text-center text-xs text-slate-600">
+    <p>Dashboard Crecimiento Demográfico — <strong class="text-slate-400">Powered by Colossus Lab</strong> · 2026</p>
+    <p class="mt-1">Fuentes: UN World Population Prospects 2024, INDEC, UNFPA, OIM, WHO</p>
+    <a href="https://www.colossuslab.tech" target="_blank" class="inline-block mt-4 px-8 py-3 bg-blue-600 text-white rounded-xl font-bold uppercase tracking-widest text-xs hover:scale-105 transition-transform">Visitar ColossusLab.tech →</a>
+</footer>
+
+<script>
+const chartsInitialized={};
+function switchTab(t){document.querySelectorAll('.tab-content').forEach(e=>e.classList.remove('active'));document.querySelectorAll('.tab-pill').forEach(p=>{p.classList.remove('active');p.classList.add('text-slate-400')});document.getElementById('tab-'+t).classList.add('active');const pill=document.querySelector(`[data-tab="${t}"]`);if(pill){pill.classList.add('active');pill.classList.remove('text-slate-400')}window.scrollTo({top:0,behavior:'smooth'});if(!chartsInitialized[t]){initCharts(t);chartsInitialized[t]=true}}
+function initCharts(t){if(t==='global'){initRegional();initCambioRegional()}if(t==='fecundidad'){initTFR();initPerfil()}if(t==='longevidad'){initEsperanza()}if(t==='estructura'){initEdades();initMediana()}if(t==='proyecciones'){initEscenarios();initCiudades();initMigracion()}}
+const cDark={grid:'rgba(255,255,255,.05)',tick:'#94a3b8',label:'#cbd5e1'};
+function initRegional(){new Chart(document.getElementById('chart-regional'),{type:'bar',data:{labels:['Mundo','África','Asia','Europa','LATAM','Oceanía'],datasets:[{label:'2024',data:[8119,1495,4785,742,670,46],backgroundColor:'#3B82F6',borderRadius:4},{label:'2050',data:[9710,2485,5293,703,749,58],backgroundColor:'#10B981',borderRadius:4},{label:'2100',data:[10349,3924,4674,587,647,69],backgroundColor:'#F59E0B',borderRadius:4}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{labels:{color:cDark.label}}},scales:{y:{grid:{color:cDark.grid},ticks:{color:cDark.tick}},x:{grid:{display:false},ticks:{color:cDark.label}}}}})}
+function initCambioRegional(){const colors=['#3B82F6','#10B981','#EF4444','#EF4444','#EF4444','#F59E0B'];new Chart(document.getElementById('chart-cambio-regional'),{type:'bar',data:{labels:['África +162%','Oceanía +49%','Mundo +27%','Asia -2.3%','LATAM -3.4%','Europa -21%'],datasets:[{data:[162.5,49,-2.3,27.5,-3.4,-20.9],backgroundColor:['#10B981','#3B82F6','#F59E0B','#EF4444','#EF4444','#DC2626'],borderRadius:4}]},options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{grid:{color:cDark.grid},ticks:{color:cDark.tick,callback:v=>v+'%'}},y:{grid:{display:false},ticks:{color:cDark.label,font:{size:11}}}}}})}
+function initTFR(){new Chart(document.getElementById('chart-tfr'),{type:'bar',data:{labels:['México','Brasil','Colombia','Argentina','Uruguay','Chile'],datasets:[{label:'TFR 2024',data:[1.82,1.65,1.55,1.50,1.19,1.16],backgroundColor:['#3B82F6','#10B981','#8B5CF6','#F59E0B','#EF4444','#DC2626'],borderRadius:4}]},options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},annotation:{}},scales:{x:{grid:{color:cDark.grid},ticks:{color:cDark.tick},max:2.5},y:{grid:{display:false},ticks:{color:cDark.label,font:{size:12}}}}}})}
+function initPerfil(){new Chart(document.getElementById('chart-perfil'),{type:'bar',data:{labels:['Argentina','Brasil','Chile','Uruguay','México','Colombia'],datasets:[{label:'Edad Mediana',data:[32.5,33.5,36.4,36.2,30.2,31.8],backgroundColor:'#3B82F6',borderRadius:4},{label:'% Pob. 65+',data:[13,11,14,16,9,10],backgroundColor:'#F59E0B',borderRadius:4}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{labels:{color:cDark.label}}},scales:{y:{grid:{color:cDark.grid},ticks:{color:cDark.tick}},x:{grid:{display:false},ticks:{color:cDark.label}}}}})}
+function initEsperanza(){new Chart(document.getElementById('chart-esperanza'),{type:'bar',data:{labels:['Argentina','Latinoamérica','Mundo'],datasets:[{label:'Total',data:[78.8,74.1,73.3],backgroundColor:'#3B82F6',borderRadius:4},{label:'Hombres',data:[75.8,71.0,71.0],backgroundColor:'#10B981',borderRadius:4},{label:'Mujeres',data:[82.0,77.0,76.0],backgroundColor:'#EC4899',borderRadius:4}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{labels:{color:cDark.label}}},scales:{y:{grid:{color:cDark.grid},ticks:{color:cDark.tick},min:60},x:{grid:{display:false},ticks:{color:cDark.label}}}}})}
+function initEdades(){new Chart(document.getElementById('chart-edades'),{type:'bar',data:{labels:['Argentina','Brasil','Mundo'],datasets:[{label:'0-14 años',data:[21,20,24],backgroundColor:'#3B82F6',borderRadius:4},{label:'15-64 años',data:[66,69,65],backgroundColor:'#10B981',borderRadius:4},{label:'65+ años',data:[13,11,11],backgroundColor:'#F59E0B',borderRadius:4}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{labels:{color:cDark.label}}},scales:{y:{stacked:true,grid:{color:cDark.grid},ticks:{color:cDark.tick,callback:v=>v+'%'},max:100},x:{stacked:true,grid:{display:false},ticks:{color:cDark.label}}}}})}
+function initMediana(){new Chart(document.getElementById('chart-mediana'),{type:'bar',data:{labels:['Uruguay','Chile','Brasil','Argentina','Colombia','Mundo','México'],datasets:[{data:[36.2,36.4,33.5,33.9,31.8,31.0,30.2],backgroundColor:['#EF4444','#EF4444','#F59E0B','#F59E0B','#3B82F6','#3B82F6','#10B981'],borderRadius:4}]},options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{grid:{color:cDark.grid},ticks:{color:cDark.tick}},y:{grid:{display:false},ticks:{color:cDark.label,font:{size:12}}}}}})}
+function initEscenarios(){new Chart(document.getElementById('chart-escenarios'),{type:'bar',data:{labels:['Media','Alta','Baja','Reemplazo','Migr. Cero','Fec. Cte.'],datasets:[{label:'2050',data:[48.2,52.5,44.1,49.8,48.1,47.2],backgroundColor:'#3B82F6',borderRadius:4},{label:'2100',data:[38.2,55.8,25.1,59.1,38.1,36.4],backgroundColor:'#F59E0B',borderRadius:4}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{labels:{color:cDark.label}}},scales:{y:{grid:{color:cDark.grid},ticks:{color:cDark.tick}},x:{grid:{display:false},ticks:{color:cDark.label,font:{size:10}}}}}})}
+function initCiudades(){new Chart(document.getElementById('chart-ciudades'),{type:'bar',data:{labels:['Gran Buenos Aires','Gran Córdoba','Gran Rosario','Gran Mendoza','Resto del País'],datasets:[{label:'Millones',data:[16.5,1.58,1.34,1.05,24],backgroundColor:['#3B82F6','#10B981','#F59E0B','#8B5CF6','#64748B'],borderRadius:4}]},options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{grid:{color:cDark.grid},ticks:{color:cDark.tick}},y:{grid:{display:false},ticks:{color:cDark.label,font:{size:11}}}}}})}
+function initMigracion(){new Chart(document.getElementById('chart-migracion'),{type:'doughnut',data:{labels:['Paraguay ~650K','Bolivia ~450K','Europa ~300K','Venezuela ~200K+'],datasets:[{data:[650,450,300,200],backgroundColor:['#3B82F6','#10B981','#F59E0B','#EF4444'],borderWidth:0}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'bottom',labels:{color:cDark.label,font:{size:11},padding:12}}}}})}
+
+// Navbar
+window.addEventListener('scroll',()=>{document.getElementById('navbar').style.borderBottomColor=window.scrollY>50?'rgba(255,255,255,.1)':'rgba(255,255,255,.03)'});
+
+// CountUp
+function animateCountUp(el){if(el.dataset.animated==='1')return;el.dataset.animated='1';const target=parseFloat(el.dataset.to),dec=parseInt(el.dataset.decimals||'0'),suf=el.dataset.suffix||'',sep=el.dataset.separator||'',dur=1800,start=performance.now();function ease(t){return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2}function tick(now){const t=Math.min((now-start)/dur,1);let d=(target*ease(t)).toFixed(dec);if(sep)d=d.replace(/\B(?=(\d{3})+(?!\d))/g,sep);el.textContent=d+suf;if(t<1)requestAnimationFrame(tick)}requestAnimationFrame(tick)}
+
+// Decrypt
+function animateDecrypt(el){if(el.dataset.animated==='1')return;el.dataset.animated='1';const ft=el.dataset.text||el.textContent,ch='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789@#$%&',len=ft.length;let rev=0;const iv=setInterval(()=>{let o='';for(let i=0;i<len;i++){if(ft[i]===' '){o+=' ';continue}o+=i<rev?ft[i]:ch[Math.floor(Math.random()*ch.length)]}el.textContent=o;rev+=Math.ceil(len/20);if(rev>=len){el.textContent=ft;clearInterval(iv)}},30)}
+
+// Observers
+document.addEventListener('DOMContentLoaded',()=>{const rObs=new IntersectionObserver(e=>{e.forEach(en=>{if(en.isIntersecting){en.target.classList.add('visible');rObs.unobserve(en.target)}})},{threshold:.1});document.querySelectorAll('.reveal').forEach(el=>rObs.observe(el));const cObs=new IntersectionObserver(e=>{e.forEach(en=>{if(en.isIntersecting){animateCountUp(en.target);cObs.unobserve(en.target)}})},{threshold:.3});document.querySelectorAll('.countup').forEach(el=>cObs.observe(el));const dObs=new IntersectionObserver(e=>{e.forEach(en=>{if(en.isIntersecting){animateDecrypt(en.target);dObs.unobserve(en.target)}})},{threshold:.3});document.querySelectorAll('.decrypt-text').forEach(el=>dObs.observe(el));const origSw=window.switchTab;if(origSw){window.switchTab=function(tabId){origSw.call(this,tabId);setTimeout(()=>{const tab=document.getElementById('tab-'+tabId);if(!tab)return;tab.querySelectorAll('.reveal:not(.visible)').forEach(el=>rObs.observe(el));tab.querySelectorAll('.countup:not([data-animated="1"])').forEach(el=>cObs.observe(el));tab.querySelectorAll('.decrypt-text:not([data-animated="1"])').forEach(el=>dObs.observe(el))},50)}}});
+
+// Theme
+function toggleTheme(){const h=document.documentElement;if(h.getAttribute('data-theme')==='light'){h.removeAttribute('data-theme');localStorage.setItem('demo-theme','dark')}else{h.setAttribute('data-theme','light');localStorage.setItem('demo-theme','light')}}
+(function(){if(localStorage.getItem('demo-theme')==='light')document.documentElement.setAttribute('data-theme','light')})();
+</script>
+</body>
+</html>
